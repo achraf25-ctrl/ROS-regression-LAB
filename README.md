@@ -4,6 +4,10 @@ Repeatable A/B testing for robot navigation controllers, with regression verdict
 
 > **Note:** The current demo uses a lightweight 2D simulator in pure Python. It does not run Gazebo or ROS 2, and no physical robot data is used. Every result is tagged `LIGHTWEIGHT_2D_SIMULATOR`.
 
+![Warehouse replay with simulated LiDAR and contact markers](docs/warehouse.gif)
+
+[Full-size frame](docs/warehouse.png) from the HTML replay for seed 44. The GIF samples every two simulated seconds. To reproduce it, install Playwright and Pillow, set `CHROMIUM` to your browser executable and pass the generated report path to [capture_replay.py](docs/capture_replay.py).
+
 ## Contents
 
 - [Overview](#overview)
