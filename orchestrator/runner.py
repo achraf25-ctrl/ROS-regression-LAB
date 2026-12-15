@@ -323,7 +323,9 @@ class SuiteRunner:
                 for metric, result in report.metric_results.items():
                     if result == "regressed":
                         detail = report.metric_details[metric]
-                        print(f"  - {metric}: {detail.get('relative_change_pct', 0):.1f}% change")
+                        change = detail.get("relative_change_pct")
+                        label = "n/a" if change is None else f"{change:.1f}%"
+                        print(f"  - {metric}: {label} change")
             else:
                 print(f"✓ No regression in {scenario_name}")
 

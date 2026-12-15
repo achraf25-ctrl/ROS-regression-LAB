@@ -59,6 +59,8 @@ def features(rows):
     return np.array([[r[4],abs(r[5]),min(r[7])] for r in rows if r[7]])
 
 def experiment(name='Warehouse',seed=42,a=.45,b=.85,noise=.01,n=1,root=None):
+    if n < 1:
+        raise ValueError("At least one matched seed is required")
     dest=(root or ROOT/'results'/'studio')/(datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:5])
     pairs=[]
     for k in range(n):

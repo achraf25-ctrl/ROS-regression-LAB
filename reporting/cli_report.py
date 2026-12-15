@@ -71,7 +71,7 @@ def print_comparison_report(report: ComparisonReport, config: CliReportConfig | 
         baseline_ci_str = f"[{baseline_ci[0]:.2f}, {baseline_ci[1]:.2f}]"
         candidate_ci_str = f"[{candidate_ci[0]:.2f}, {candidate_ci[1]:.2f}]"
 
-        print(f"{metric_name:<30} {format_comparison_result(result, config.color_output):<15} {change:>+10.1f} {baseline_ci_str:>20} {candidate_ci_str:>20}")
+        print(f"{metric_name:<30} {format_comparison_result(result, config.color_output):<15} {format(change, '>+10.1f') if change is not None else '       n/a'} {baseline_ci_str:>20} {candidate_ci_str:>20}")
 
     print("-" * 95)
 
@@ -144,7 +144,7 @@ def generate_markdown_report(report: ComparisonReport) -> str:
         }.get(result, "⚪")
 
         lines.append(
-            f"| {metric_name} | {emoji} {result.value} | {change:+.1f}% | "
+            f"| {metric_name} | {emoji} {result.value} | {format(change, '+.1f') + '%' if change is not None else 'n/a'} | "
             f"[{baseline_ci[0]:.2f}, {baseline_ci[1]:.2f}] | "
             f"[{candidate_ci[0]:.2f}, {candidate_ci[1]:.2f}] |"
         )

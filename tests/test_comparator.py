@@ -500,3 +500,20 @@ class TestDefaultThresholds:
         assert DEFAULT_THRESHOLDS["collision_count"].regression_threshold_high == 50.0
         assert DEFAULT_THRESHOLDS["min_obstacle_distance"].higher_is_better is True
         assert DEFAULT_THRESHOLDS["success"].higher_is_better is True
+
+
+@pytest.mark.parametrize("metric,expected", [
+    ("collision_count", ComparisonResult.REGRESSED),
+    ("success", ComparisonResult.IMPROVED),
+])
+def test_departure_from_zero(metric, expected):
+    zero = {metric: 0.0}
+    baseline = BaselineMetrics(
+        scenario_name="zero", metric_means=zero, metric_stds=zero,
+        metric_ci_low=zero, metric_ci_high=zero, n_runs=10,
+        commit_hash="test", thresholds=DEFAULT_THRESHOLDS,
+    )
+    result, detail = compare_metric(baseline, [1.0] * 10, metric)
+    assert result == expected
+    assert detail["relative_change_pct"] is None
+    assert compare_metric(baseline, [0.0] * 10, metric)[0] == ComparisonResult.UNCHANGED

@@ -31,6 +31,8 @@ Warehouse layout, five matched seeds (42 to 46):
 
 The candidate is deliberately faster. The result shows that the pipeline detects and explains a regression at that speed. It is not evidence about a real robot.
 
+[Download the measured runs](docs/warehouse.csv). The separate baseline comparator uses seeded bootstrap sampling. A zero baseline makes percentage change undefined, so the comparator checks whether the intervals separate and reports the direction of change.
+
 ## How it works
 
 Each pair runs two controllers on the same layout and seed:
@@ -68,11 +70,11 @@ python mission.py --benchmark                          # five pairs, no UI
 ## Tests
 
 ```bash
-pip install pytest
+pip install -r requirements.txt scikit-learn
 pytest -q
 ```
 
-Reported result in one Linux run: 140 passed, 16 deselected, 0 failed. Run the suite on your own machine before quoting these numbers.
+Windows, Python 3.11, `python -m pytest -q` recorded 154 passes and 3 skips. Optional integrations depend on the local environment.
 
 ## Project layout
 
@@ -98,7 +100,7 @@ Reported result in one Linux run: 140 passed, 16 deselected, 0 failed. Run the s
 - **ML results are incomplete.** `docs/ml_results.md` still has template placeholders. The ML modules are exploratory and not validated as fault detectors.
 - **Simplified physics.** Obstacles are axis-aligned boxes and disks. Collisions do not produce a physical response.
 - **Narrow sample.** Results apply only to the layouts and seeds tested.
-- **Missing files.** The archive does not include Docker, CI configuration, or a `LICENSE` file.
+- **Missing files.** The archive does not include Docker or a `LICENSE` file.
 
 ## Roadmap
 
@@ -113,4 +115,4 @@ Related projects include RobotCI, the ROS 2 Reliability Testbench, and RoSi. See
 
 ## License
 
-MIT is declared in `pyproject.toml`. Add a `LICENSE` file before publishing.
+The package metadata declares MIT. A standalone license file is absent.

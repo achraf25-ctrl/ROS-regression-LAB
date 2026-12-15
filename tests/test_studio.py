@@ -35,3 +35,12 @@ def test_runner(tmp_path):
     record,=SuiteRunner(cfg).run_suite()
     assert record.bag_path is None
     assert record.metrics['goal_reached'] and record.success
+
+
+def test_reject_empty_experiment(tmp_path):
+    import pytest
+    from mission import experiment
+
+    with pytest.raises(ValueError, match="matched seed"):
+        experiment(n=0, root=tmp_path)
+    assert not list(tmp_path.iterdir())

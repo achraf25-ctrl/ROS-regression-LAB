@@ -122,10 +122,11 @@ def bootstrap_ci(data: list[float], confidence: float = 0.95, n_bootstrap: int =
         return (float('nan'), float('nan'))
 
     data = np.array(data)
+    rng = np.random.default_rng(0)
     bootstrap_means = []
 
     for _ in range(n_bootstrap):
-        sample = np.random.choice(data, size=len(data), replace=True)
+        sample = rng.choice(data, size=len(data), replace=True)
         bootstrap_means.append(np.mean(sample))
 
     bootstrap_means = np.array(bootstrap_means)
@@ -230,6 +231,23 @@ def compare_metric(
 
     candidate_ci_low, candidate_ci_high = bootstrap_ci(candidate_values)
     candidate_mean = float(np.mean(candidate_values))
+
+    if baseline_mean == 0 and candidate_mean != 0:
+        # A percentage is undefined here. Require separation from zero.
+        detail = {
+            "baseline_mean": baseline_mean,
+            "candidate_mean": candidate_mean,
+            "relative_change_pct": None,
+            "baseline_ci": [baseline_ci_low, baseline_ci_high],
+            "candidate_ci": [candidate_ci_low, candidate_ci_high],
+        }
+        if candidate_ci_low > baseline_ci_high:
+            better = threshold.higher_is_better
+        elif candidate_ci_high < baseline_ci_low:
+            better = not threshold.higher_is_better
+        else:
+            return ComparisonResult.UNCHANGED, detail
+        return (ComparisonResult.IMPROVED if better else ComparisonResult.REGRESSED), detail
 
     # For boolean metrics (goal_reached, success), treat as rates
     if metric_name in ("goal_reached", "success"):

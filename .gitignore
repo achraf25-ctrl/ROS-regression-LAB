@@ -13,3 +13,6 @@ temp/
 *.db3
 *.mcap
 *.bag
+
+/results/demo_*/
+/results/studio/*/
