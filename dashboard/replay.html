@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mission replay · ROS Regression Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#08121f;color:#edf5fc;font:14px system-ui;margin:0;padding:16px}main{max-width:1150px;margin:auto}
+header,.bar,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:14px}
+small,.tag{color:#8aa7bb;letter-spacing:1.4px;font:11px monospace;text-transform:uppercase}
+h1{font-size:25px;margin:4px 0}b,.a{color:#43e3c1}.b{color:#ffb56b}
+.panel,.card{border:1px solid #263b50;background:#0e1e2f;border-radius:14px;padding:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+strong{display:block;font:600 18px system-ui;margin-top:3px}
+button,select{background:#172b41;color:#e6f2ff;padding:8px 13px;border:1px solid #35526e;border-radius:7px;cursor:pointer}
+button:hover{border-color:#43e3c1}#play{background:#43e3c1;color:#06221f;font-weight:bold;min-width:76px}
+input{accent-color:#43e3c1}#time{flex:1;min-width:80px}canvas{width:100%;display:block}
+.legend{font-size:12px;color:#adc4d6}.bar{padding-top:10px}.push{margin-left:auto}p{line-height:1.5;color:#a8c0d3;margin:8px 0}#score{height:55px}#clock{font:13px monospace}#analysis{margin-top:12px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}body{padding:6px}small{font-size:9px}strong{font-size:14px}.bar{gap:6px}}
+@media print{body{print-color-adjust:exact}.bar{display:none}}
+</style>
+<main>
+<header><div><small>ROS Regression Lab &nbsp; / &nbsp; Numerical 2D simulation</small><h1 id="title"></h1></div>
+<div class="legend"><label>Seed <select id="seed"></select></label><button onclick="window.print()">Print / PDF</button></div></header>
+<div class="cards" id="cards"></div>
+<section class="panel"><div class="legend"><span class="a">● Baseline</span><span class="b">● Candidate</span><span>┄ A* plan</span><span>◎ Goal</span><span style="color:#ff798b">× Contact</span><label class="push"><input type="checkbox" id="laser" checked> LiDAR</label><select id="view"><option>Both</option><option>Baseline</option><option>Candidate</option></select></div>
+<canvas width="1140" height="454" id="map"></canvas>
+<div class="bar"><button id="play">Play</button><button id="reset">Restart</button><input id="time" type="range" min="0" step=".1" aria-label="Simulation time"><span id="clock"></span><select id="speed"><option value=".5">0.5×</option><option>1×</option><option selected>2×</option><option>5×</option></select></div></section>
+<section class="panel" id="analysis"><div class="legend"><b>Isolation Forest</b> <span id="flags"></span><span class="push">Candidate telemetry · click to seek</span></div>
+<canvas id="score" width="1100" height="70"></canvas>
+<p id="note"></p><small>Descriptive comparison · no hardware or Gazebo data</small></section></main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), c=$('map').getContext('2d'),colors=['#43e3c1','#ffb56b'];
+let pair,t=0,playing=false,last=0,end,scale;
+$('title').textContent=data.name+'  /  Mission replay';
+data.pairs.forEach(([a],i)=>$('seed').add(new Option(a.seed,i)));
+function load(){
+ pair=data.pairs[+$('seed').value];end=Math.max(...pair.map(r=>r.metrics.simulation_time));$('time').max=end;
+ scale=Math.min(103,202/Math.max(2,...pair.flatMap(r=>r.states.map(s=>Math.abs(s[2])+.4)),...pair[0].obstacles.map(o=>Math.abs(o.pose.y)+(o.size.radius||o.size.y/2))),510/Math.max(4,...pair.flatMap(r=>r.states.map(s=>Math.abs(s[1]-4)+.5))));
+ $('cards').innerHTML=pair.map((r,i)=>{let m=r.metrics;return '<div class="card"><div style="color:'+colors[i]+'">'+r.label+'<strong>'+r.speed+' m/s</strong></div>'+[['Outcome',m.success?'Passed':m.goal_reached?'Contact':'Timeout'],['Goal time',m.goal_reached?m.time_to_goal.toFixed(1)+' s':'—'],['Path',m.path_length.toFixed(2)+' m'],['Contacts',m.collision_count]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>'}).join('');
+ let r=pair[1],s=$('score').getContext('2d'),lo=Math.min(...r.scores,r.cutoff)-.01,hi=Math.max(...r.scores,r.cutoff)+.01,Y=v=>66-62*(v-lo)/(hi-lo);
+ s.clearRect(0,0,1100,70);s.fillStyle='#8eaac4';s.fillRect(0,Y(r.cutoff),1100,1);
+ r.scores.forEach((v,i)=>{s.fillStyle=v>r.cutoff?'#ff798b':'#497fa5';s.fillRect(1100*i/r.scores.length,Y(v),1100/r.scores.length,68-Y(v))});
+ $('flags').textContent=r.flags.length+' / '+r.scores.length+' unusual samples';
+ $('note').textContent='Speed, turn rate and nearest LiDAR reading scored against this baseline’s 95th percentile. Flags indicate different behavior, not confirmed faults. Contacts count separate episodes of geometric overlap.';
+ t=Math.min(6,end);playing=false;draw()
+}
+function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+function draw(){
+ $('time').value=t;$('play').textContent=playing?'Pause':t>=end?'Replay':'Play';$('clock').textContent=t.toFixed(1)+' / '+end.toFixed(1)+' s';
+ c.clearRect(0,0,1140,454);c.save();c.translate(570,227);c.scale(scale,-scale);c.translate(-4,0);
+ c.lineWidth=1/scale;c.strokeStyle='#1a3045';c.beginPath();for(let j=-24;j<=24;j+=.5){c.moveTo(j,-20);c.lineTo(j,20);c.moveTo(-20,j);c.lineTo(24,j)}c.stroke();
+ for(let o of pair[0].obstacles){let {x,y}=o.pose,z=o.size;c.fillStyle='#425b74';if(z.radius)dot(x,y,z.radius,'#425b74');else{c.fillRect(x-z.x/2,y-z.y/2,z.x,z.y);c.strokeStyle='#7592a9';c.strokeRect(x-z.x/2,y-z.y/2,z.x,z.y)}}
+ c.beginPath();pair[0].plan.forEach(([x,y])=>c.lineTo(x,y));c.strokeStyle='#c0d4e8';c.lineWidth=2/scale;c.setLineDash([.09,.08]);c.stroke();c.setLineDash([]);
+ for(let x of [0,8]){dot(x,0,.17,'#deecff');dot(x,0,.125,'#102033');dot(x,0,.055,'#deecff')}
+ pair.forEach((r,i)=>{
+ if($('view').selectedIndex&&$('view').selectedIndex!==i+1)return;
+ let k=Math.min(Math.floor(t*10+1e-6),r.states.length-1),[,x,y,h,v,w,gap,ranges]=r.states[k],col=colors[i];
+ if($('laser').checked){ranges.forEach((d,j)=>{let a=h-Math.PI+j*Math.PI*2/ranges.length,u=x+d*Math.cos(a),z=y+d*Math.sin(a);c.strokeStyle=col+'35';c.lineWidth=1/scale;c.beginPath();c.moveTo(x,y);c.lineTo(u,z);c.stroke();if(d<9.8)dot(u,z,1.9/scale,col)})}
+ c.beginPath();for(let j=0;j<=k;j++)c.lineTo(r.states[j][1],r.states[j][2]);c.lineWidth=(i?3:5)/scale;c.strokeStyle=col;c.stroke();
+ for(let j=1;j<=k;j++){let a=r.states[j];if(a[6]!==null&&a[6]<=0&&r.states[j-1][6]>0){c.strokeStyle='#ff667d';c.beginPath();for(let b of [-.09,.09]){c.moveTo(a[1]-.09,a[2]-b);c.lineTo(a[1]+.09,a[2]+b)}c.stroke()}}
+ c.save();c.translate(x,y);c.rotate(h);dot(0,0,.18,col);dot(0,0,.135,'#0b1724');c.fillStyle=col;c.beginPath();c.moveTo(.15,0);c.lineTo(-.07,.09);c.lineTo(-.07,-.09);c.fill();c.restore();
+ c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='#08121fe8';c.fillRect(8+865*i,421,260,29);c.fillStyle=col;c.font='15px monospace';c.fillText((i?'B':'A')+'   '+(k===r.states.length-1?0:v).toFixed(2)+' m/s   gap '+(gap===null?'—':gap.toFixed(2)+' m'),18+865*i,441);c.restore()
+ });c.restore()
+}
+$('seed').onchange=load;$('view').onchange=$('laser').onchange=draw;
+$('play').onclick=()=>{if(t>=end)t=0;playing=!playing;last=performance.now();draw()};
+function seek(v){t=v;playing=false;draw()}
+$('reset').onclick=()=>seek(0);$('time').oninput=e=>seek(+e.target.value);
+$('score').onclick=e=>seek(e.offsetX/$('score').clientWidth*pair[1].metrics.simulation_time);
+function tick(now){if(playing&&now-last>32){t=Math.min(end,t+(now-last)/1000*parseFloat($('speed').value));last=now;if(t>=end)playing=false;draw()}requestAnimationFrame(tick)}
+load();requestAnimationFrame(tick)
+</script></html>

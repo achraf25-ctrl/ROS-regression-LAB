@@ -1,0 +1,7 @@
+name: local
+scenarios: [scenarios/simple_navigation.yaml, scenarios/obstacle_field.yaml]
+adapter: lightweight
+parallel: false
+seeds: [42]
+record_bags: false
+compare_to_baseline: false

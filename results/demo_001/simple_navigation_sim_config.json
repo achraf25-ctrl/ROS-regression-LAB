@@ -1,0 +1,57 @@
+{
+  "scenario": {
+    "name": "simple_navigation",
+    "world": "empty_world",
+    "robot_model": "turtlebot3_burger",
+    "initial_pose": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.01,
+      "roll": 0.0,
+      "pitch": 0.0,
+      "yaw": 0.0
+    },
+    "goal_pose": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 0.0,
+      "roll": 0.0,
+      "pitch": 0.0,
+      "yaw": 0.0
+    },
+    "obstacles": [],
+    "max_duration_sec": 120.0,
+    "seed": 42,
+    "extra_params": {}
+  },
+  "nav_config": {
+    "max_linear_speed": 0.5,
+    "max_angular_speed": 1.0,
+    "safety_clearance": 0.3,
+    "kp_linear": 1.0,
+    "kp_angular": 2.0,
+    "ki_linear": 0.0,
+    "ki_angular": 0.0,
+    "kd_linear": 0.0,
+    "kd_angular": 0.0,
+    "planning_resolution": 0.1,
+    "goal_tolerance": 0.2,
+    "sensor_noise_std": 0.01,
+    "accel_limit_linear": 0.5,
+    "accel_limit_angular": 1.0,
+    "collision_distance": 0.15,
+    "sensor_range": 10.0,
+    "lidar_num_beams": 360,
+    "angle_min": -3.141592653589793,
+    "angle_max": 3.141592653589793,
+    "angle_increment": 0.017453292519943295
+  },
+  "sim_config": {
+    "dt": 0.05,
+    "max_duration_sec": 120.0,
+    "robot_radius": 0.18
+  },
+  "provenance": "LIGHTWEIGHT_2D_SIMULATOR",
+  "simulator": "LightweightAdapter",
+  "version": "1.0"
+}

@@ -1,0 +1,14 @@
+name: "navigation_regression_suite"
+scenarios:
+  - "scenarios/simple_navigation.yaml"
+  - "scenarios/obstacle_navigation.yaml"
+  - "scenarios/maze_navigation.yaml"
+seeds: [42, 123, 456, 789, 999]
+adapter: "gazebo"
+parallel: false
+max_workers: 2
+output_dir: "results"
+record_bags: true
+replay_bags: false
+compare_to_baseline: true
+baseline_dir: "baselines"

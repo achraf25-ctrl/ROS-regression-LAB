@@ -1,0 +1,21 @@
+{
+  "run_id": "demo_27a69346",
+  "scenario_name": "simple_navigation",
+  "seed": 42,
+  "timestamp": "2026-12-15T01:40:57.705912",
+  "success": true,
+  "duration_sec": 0.1526954174041748,
+  "metrics": {
+    "goal_reached": true,
+    "time_to_goal": 9.900000000000006,
+    "path_length": 4.801392840770889,
+    "collision_count": 0,
+    "min_obstacle_distance": 9.956108854151351,
+    "success": true,
+    "simulation_time": 9.900000000000006,
+    "provenance": "LIGHTWEIGHT_2D_SIMULATOR",
+    "seed": 42
+  },
+  "bag_path": null,
+  "provenance": "LIGHTWEIGHT_2D_SIMULATOR"
+}

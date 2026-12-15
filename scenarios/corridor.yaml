@@ -1,0 +1,20 @@
+name: "corridor_navigation"
+world: "empty"
+robot_model: "turtlebot3_burger"
+initial_pose:
+  x: -4.0
+  y: 0.0
+  z: 0.01
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
+goal_pose:
+  x: 4.0
+  y: 0.0
+  z: 0.0
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
+obstacles: []
+max_duration_sec: 60.0
+seed: 42

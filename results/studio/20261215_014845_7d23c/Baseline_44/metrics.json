@@ -1,0 +1,11 @@
+{
+  "goal_reached": true,
+  "time_to_goal": 21.300000000000033,
+  "path_length": 9.404999999999992,
+  "collision_count": 0,
+  "min_obstacle_distance": 0.03893929301324178,
+  "success": true,
+  "simulation_time": 21.300000000000033,
+  "provenance": "LIGHTWEIGHT_2D_SIMULATOR",
+  "seed": 44
+}

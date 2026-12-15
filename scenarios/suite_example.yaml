@@ -1,0 +1,13 @@
+name: "navigation_suite"
+scenarios:
+  - "scenarios/corridor.yaml"
+  - "scenarios/obstacle_field.yaml"
+seeds: [42, 123, 456, 789, 999, 111, 222, 333, 444, 555]
+adapter: "gazebo"
+parallel: false
+max_workers: 2
+output_dir: "results"
+record_bags: true
+replay_bags: false
+compare_to_baseline: true
+baseline_dir: "baselines"

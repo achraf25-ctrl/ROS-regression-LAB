@@ -1,0 +1,22 @@
+{
+  "run_id": "20261215_014845_7d23c_Baseline_44",
+  "scenario_name": "Warehouse",
+  "seed": 44,
+  "timestamp": "2026-12-15T01:48:46.452708",
+  "success": true,
+  "duration_sec": 0.06093625399989833,
+  "metrics": {
+    "goal_reached": true,
+    "time_to_goal": 21.300000000000033,
+    "path_length": 9.404999999999992,
+    "collision_count": 0,
+    "min_obstacle_distance": 0.03893929301324178,
+    "success": true,
+    "simulation_time": 21.300000000000033,
+    "provenance": "LIGHTWEIGHT_2D_SIMULATOR",
+    "seed": 44
+  },
+  "bag_path": null,
+  "provenance": "LIGHTWEIGHT_2D_SIMULATOR",
+  "profile": "Baseline"
+}
