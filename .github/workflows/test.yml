@@ -12,5 +12,15 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt scikit-learn
-      - run: python -m pytest tests/test_comparator.py tests/test_lightweight.py tests/test_navigation.py
+      - run: python -m pytest tests/test_comparator.py tests/test_lightweight.py tests/test_navigation.py tests/test_sweep.py
       - run: python mission.py --benchmark
+      - run: python sweep.py --seeds 5 --out results/sweep
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lightweight-sweep
+          retention-days: 7
+          path: |
+            results/sweep/*.csv
+            results/sweep/*.md
+            results/sweep/*.json
+            results/sweep/*/report.html

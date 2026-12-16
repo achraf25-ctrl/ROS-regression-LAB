@@ -10,7 +10,7 @@ import numpy as np
 from adapters.base import ScenarioConfig
 from adapters.lightweight import NavigationConfig, SimulationConfig, LightweightSimulator, LightweightAdapter, clearance
 
-MAPS=['Warehouse','Slalom','Corridor','Open floor','Crossing','Chicane']
+MAPS=['Warehouse','Slalom','Corridor','Open floor','Crossing','Chicane','Pillars','Offset gate']
 ROOT=Path(__file__).resolve().parent
 def box(x,y,w,h):
     return dict(type='box',pose=dict(x=x,y=y),size=dict(x=w,y=h))
@@ -25,7 +25,9 @@ def scene(name,seed):
         [disk(x,y+shift,.54) for x,y in [(1.8,.2),(3.9,-.35),(6,.33)]],
         [box(4,y+shift,7,.26) for y in (-.78,.78)],[],
         [box(3,shift,.75,2),disk(5.6,1,.7),disk(6,-1.4,.62)],
-        [box(2.4,.95+shift,.6,3),box(5.4,-.95+shift,.6,3)]]
+        [box(2.4,.95+shift,.6,3),box(5.4,-.95+shift,.6,3)],
+        [disk(x,y+shift,.32) for x,y in [(2,.4),(4,-.4),(6,.4)]],
+        [box(4,2+shift,.35,2),box(4,-1.25+shift,.35,2)]]
     return ScenarioConfig(name.replace(' ','_'),'local_2d','differential_drive',
         dict(x=0.,y=0.,yaw=0.),dict(x=8.,y=0.,yaw=0.),layouts[MAPS.index(name)],40,seed)
 

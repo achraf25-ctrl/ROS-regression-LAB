@@ -1,5 +1,7 @@
 # ROS Regression Lab
 
+[Paired navigation sweep](docs/sweep/trend.md) compares three speeds on three layouts with 10 matched seeds each.
+
 Repeatable A/B testing for robot navigation controllers, with regression verdicts and exportable reports.
 
 > **Note:** The current demo uses a lightweight 2D simulator in pure Python. It does not run Gazebo or ROS 2, and no physical robot data is used. Every result is tagged `LIGHTWEIGHT_2D_SIMULATOR`.

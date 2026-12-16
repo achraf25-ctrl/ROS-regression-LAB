@@ -1,0 +1,137 @@
+[
+  {
+    "layout": "Warehouse",
+    "speed": 0.45,
+    "seeds": 10,
+    "successes": 10,
+    "contacts": 0,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "sign_p": 1.0
+  },
+  {
+    "layout": "Warehouse",
+    "speed": 0.65,
+    "seeds": 10,
+    "successes": 10,
+    "contacts": 0,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "sign_p": 1.0
+  },
+  {
+    "layout": "Warehouse",
+    "speed": 0.85,
+    "seeds": 10,
+    "successes": 0,
+    "contacts": 65,
+    "delta": -1.0,
+    "ci95": [
+      -1.0,
+      -1.0
+    ],
+    "wins": 0,
+    "losses": 10,
+    "sign_p": 0.001953125
+  },
+  {
+    "layout": "Pillars",
+    "speed": 0.45,
+    "seeds": 10,
+    "successes": 10,
+    "contacts": 0,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "sign_p": 1.0
+  },
+  {
+    "layout": "Pillars",
+    "speed": 0.65,
+    "seeds": 10,
+    "successes": 10,
+    "contacts": 0,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "sign_p": 1.0
+  },
+  {
+    "layout": "Pillars",
+    "speed": 0.85,
+    "seeds": 10,
+    "successes": 10,
+    "contacts": 0,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "sign_p": 1.0
+  },
+  {
+    "layout": "Offset gate",
+    "speed": 0.45,
+    "seeds": 10,
+    "successes": 10,
+    "contacts": 0,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "sign_p": 1.0
+  },
+  {
+    "layout": "Offset gate",
+    "speed": 0.65,
+    "seeds": 10,
+    "successes": 10,
+    "contacts": 0,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "sign_p": 1.0
+  },
+  {
+    "layout": "Offset gate",
+    "speed": 0.85,
+    "seeds": 10,
+    "successes": 10,
+    "contacts": 0,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "sign_p": 1.0
+  }
+]
